@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/tickets.db
+frontend/node_modules/
+frontend/dist/
+PRD.md
+DESIGN.md  
