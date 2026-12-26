@@ -2,12 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi.testclient import TestClient
-
-from backend.api import app
-from backend.graph import run_ticket_graph
-
-client = TestClient(app)
+from backend.agent.graph import run_ticket_graph
 
 
 def test_clean_howto_auto_resolves_without_retry() -> None:
@@ -88,7 +83,8 @@ def test_legal_dispute_escalates_hitl() -> None:
     assert res["requires_human_override"] is True
 
 
-def test_fastapi_endpoints_and_hitl_resume() -> None:
+def test_fastapi_endpoints_and_hitl_resume(operator) -> None:
+    client = operator
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["status"] == "ok"
@@ -97,29 +93,19 @@ def test_fastapi_endpoints_and_hitl_resume() -> None:
     assert presets.status_code == 200
     assert len(presets.json()) == 5
 
-    triage = client.post(
-        "/api/tickets/triage",
-        json={
-            "customer_name": "Clara",
-            "subject": "Account hacked alert",
-            "body": "Unauthorized login from unknown IP accessed our workspace.",
-            "ticket_id": "API-SEC-01",
-        },
-    )
-    assert triage.status_code == 200
-    data = triage.json()
-    assert data["status"] == "escalated_human"
-    thread_id = data["thread_id"]
+    created = client.new_ticket("Account hacked alert", "Unauthorized login from unknown IP accessed our workspace.")
+    assert client.wait(created["ticket_id"])["status"] == "escalated_human"
 
     resolved = client.post(
-        f"/api/tickets/{thread_id}/resolve",
+        f"/api/runs/{created['run_id']}/decision",
         json={
-            "approved_response": "Hi Clara, our security lead froze sessions and rotated tokens. Target SLA: 15 minutes.",
-            "human_note": "Contained by on-call SRE.",
+            "decision": "edit",
+            "final_reply": "Hi Clara, our security lead froze sessions and rotated tokens. Target SLA: 15 minutes.",
+            "note": "Contained by on-call SRE.",
         },
     )
-    assert resolved.status_code == 200
-    assert resolved.json()["status"] == "human_resolved"
+    assert resolved.status_code == 202
+    assert client.wait(created["ticket_id"])["status"] == "human_resolved"
 
     bench = client.get("/api/benchmark")
     assert bench.status_code == 200

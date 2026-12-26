@@ -1,15 +1,23 @@
-"""Reproducible benchmark comparing Linear Baseline vs TicketGraph (LangGraph)."""
+"""Offline simulation: a single-pass pipeline against the TicketGraph loop.
+
+Both sides use the rule-based drafter, whose first draft contains deliberate mistakes. The numbers show that the
+audit loop catches those mistakes. They say nothing about LLM quality; see backend/evals.py for that.
+"""
 
 from __future__ import annotations
 
 import json
 import math
 import statistics
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from backend.graph import run_linear_baseline, run_ticket_graph
+from backend.agent.graph import run_linear_baseline, run_ticket_graph
+from backend.db import repositories as repo
+from backend.llm.client import offline_mode
+from backend.settings import AgentSettings
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 EVAL_PATH = ROOT_DIR / "data" / "eval_tickets.json"
@@ -25,6 +33,12 @@ def _percentile(values: list[float], pct: float) -> float:
 
 
 def run_benchmark(cycles: int = 5) -> dict[str, Any]:
+    with offline_mode():
+        return _run_benchmark(cycles)
+
+
+def _run_benchmark(cycles: int) -> dict[str, Any]:
+    settings = AgentSettings()
     tickets: list[dict[str, Any]] = json.loads(EVAL_PATH.read_text(encoding="utf-8"))
     n = len(tickets)
 
@@ -41,14 +55,14 @@ def run_benchmark(cycles: int = 5) -> dict[str, Any]:
                 t["subject"],
                 t["body"],
                 ticket_id=t["id"],
-                thread_id=f"bench-{t['id']}",
+                settings=settings,
             )
         )
 
     # Multi-cycle latency & throughput sweep (5 x 20 = 100 runs per system)
     base_times: list[float] = []
     lg_times: list[float] = []
-    for c in range(cycles):
+    for _ in range(cycles):
         for t in tickets:
             b = run_linear_baseline(t["customer_name"], t["subject"], t["body"], ticket_id=t["id"])
             base_times.append(float(b["duration_ms"]))
@@ -57,7 +71,7 @@ def run_benchmark(cycles: int = 5) -> dict[str, Any]:
                 t["subject"],
                 t["body"],
                 ticket_id=t["id"],
-                thread_id=f"bench-c{c}-{t['id']}",
+                settings=settings,
             )
             lg_times.append(float(g["duration_ms"]))
 
@@ -161,6 +175,7 @@ def run_benchmark(cycles: int = 5) -> dict[str, Any]:
         "ticket_count": n,
         "latency_iterations_per_system": len(base_times),
         "engine_mode": "local_deterministic",
+        "label": "Offline simulation",
         "baseline": baseline_summary,
         "langgraph": langgraph_summary,
         "per_ticket": per_ticket,
@@ -201,5 +216,7 @@ def _print_table(data: dict[str, Any]) -> None:
 
 
 if __name__ == "__main__":
-    result = run_benchmark()
-    _print_table(result)
+    # A throwaway database: the real one stays untouched, and edited articles cannot change the result.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        repo.DB_PATH = Path(folder) / "benchmark.db"
+        _print_table(run_benchmark())
