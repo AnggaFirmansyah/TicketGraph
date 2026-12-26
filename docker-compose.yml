@@ -1,0 +1,39 @@
+# docker compose up --build
+# Works without .env (offline mode). The first login is in the data volume:
+#   docker compose exec app cat /data/initial_admin_password.txt
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]
+    env_file: &env [{ path: .env, required: false }]
+    environment:
+      TICKETGRAPH_DB: /data/tickets.db
+      STORE_API_URL: http://store:8001
+    volumes: ["data:/data"]
+    depends_on: [store]
+
+  store: # fake shop API; replace STORE_API_URL when you have a real one
+    build: .
+    restart: unless-stopped
+    command: python -m backend.mock_store
+    env_file: *env
+    environment:
+      STORE_HOST: 0.0.0.0
+      STORE_PORT: "8001"
+    healthcheck: { disable: true }
+
+  metrics:
+    build: .
+    restart: unless-stopped
+    command: streamlit run streamlit_app/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    ports: ["127.0.0.1:8501:8501"]
+    environment:
+      TICKETGRAPH_DB: /data/tickets.db
+    volumes: ["data:/data"]
+    depends_on: [app]
+    healthcheck: { disable: true }
+
+volumes:
+  data:

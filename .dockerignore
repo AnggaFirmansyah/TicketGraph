@@ -1,0 +1,16 @@
+*
+!backend
+!streamlit_app
+!scripts
+!data/eval_tickets.json
+!data/benchmark_results.json
+!data/eval
+!frontend/src
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!pyproject.toml
+!uv.lock
+**/__pycache__
