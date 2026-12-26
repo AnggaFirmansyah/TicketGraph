@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-12-21T20:41:49.101631+00:00",
+  "generated_at": "2026-12-26T05:06:32.100828+00:00",
   "ticket_count": 20,
   "latency_iterations_per_system": 100,
   "engine_mode": "local_deterministic",
+  "label": "Offline simulation",
   "baseline": {
     "policy_compliance_rate": 20.0,
     "routing_accuracy": 65.0,
@@ -11,10 +12,10 @@
     "retried_tickets": 0,
     "spam_short_circuit_rate": 0.0,
     "avg_steps": 3,
-    "mean_ms": 0.309,
-    "p50_ms": 0.247,
-    "p95_ms": 0.464,
-    "throughput_tps": 3238.3
+    "mean_ms": 10.128,
+    "p50_ms": 9.28,
+    "p95_ms": 16.447,
+    "throughput_tps": 98.7
   },
   "langgraph": {
     "policy_compliance_rate": 100.0,
@@ -23,11 +24,11 @@
     "self_correction_recovery_rate": 100.0,
     "retried_tickets": 9,
     "spam_short_circuit_rate": 100.0,
-    "avg_steps": 5.15,
-    "mean_ms": 16.098,
-    "p50_ms": 14.714,
-    "p95_ms": 23.676,
-    "throughput_tps": 62.1
+    "avg_steps": 7.65,
+    "mean_ms": 62.116,
+    "p50_ms": 58.816,
+    "p95_ms": 91.822,
+    "throughput_tps": 16.1
   },
   "per_ticket": [
     {
@@ -41,10 +42,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 5,
+      "langgraph_steps": 8,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 32.766,
-      "baseline_latency_ms": 0.671
+      "langgraph_latency_ms": 113.574,
+      "baseline_latency_ms": 33.438
     },
     {
       "id": "TKT-002",
@@ -57,10 +58,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 5,
+      "langgraph_steps": 8,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 12.154,
-      "baseline_latency_ms": 0.245
+      "langgraph_latency_ms": 47.243,
+      "baseline_latency_ms": 8.303
     },
     {
       "id": "TKT-003",
@@ -73,10 +74,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 5,
+      "langgraph_steps": 8,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 12.61,
-      "baseline_latency_ms": 0.265
+      "langgraph_latency_ms": 69.671,
+      "baseline_latency_ms": 7.158
     },
     {
       "id": "TKT-004",
@@ -89,10 +90,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 5,
+      "langgraph_steps": 8,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 13.847,
-      "baseline_latency_ms": 0.321
+      "langgraph_latency_ms": 48.248,
+      "baseline_latency_ms": 8.48
     },
     {
       "id": "TKT-005",
@@ -107,10 +108,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 16.87,
-      "baseline_latency_ms": 0.253
+      "langgraph_latency_ms": 55.029,
+      "baseline_latency_ms": 6.065
     },
     {
       "id": "TKT-006",
@@ -125,10 +126,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 19.278,
-      "baseline_latency_ms": 0.212
+      "langgraph_latency_ms": 96.738,
+      "baseline_latency_ms": 10.159
     },
     {
       "id": "TKT-007",
@@ -143,10 +144,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 13.901,
-      "baseline_latency_ms": 0.214
+      "langgraph_latency_ms": 79.98,
+      "baseline_latency_ms": 11.11
     },
     {
       "id": "TKT-008",
@@ -161,10 +162,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 14.18,
-      "baseline_latency_ms": 0.194
+      "langgraph_latency_ms": 65.677,
+      "baseline_latency_ms": 10.139
     },
     {
       "id": "TKT-009",
@@ -179,10 +180,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 14.786,
-      "baseline_latency_ms": 0.221
+      "langgraph_latency_ms": 114.064,
+      "baseline_latency_ms": 7.927
     },
     {
       "id": "TKT-010",
@@ -197,10 +198,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 15.09,
-      "baseline_latency_ms": 0.218
+      "langgraph_latency_ms": 58.211,
+      "baseline_latency_ms": 12.352
     },
     {
       "id": "TKT-011",
@@ -215,10 +216,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 17.991,
-      "baseline_latency_ms": 0.375
+      "langgraph_latency_ms": 53.077,
+      "baseline_latency_ms": 7.012
     },
     {
       "id": "TKT-012",
@@ -235,10 +236,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 21.296,
-      "baseline_latency_ms": 0.306
+      "langgraph_latency_ms": 58.918,
+      "baseline_latency_ms": 6.478
     },
     {
       "id": "TKT-013",
@@ -255,10 +256,10 @@
       "langgraph_status": "auto_resolved",
       "langgraph_compliant": true,
       "langgraph_retries": 1,
-      "langgraph_steps": 7,
+      "langgraph_steps": 10,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 20.14,
-      "baseline_latency_ms": 0.165
+      "langgraph_latency_ms": 55.66,
+      "baseline_latency_ms": 6.205
     },
     {
       "id": "TKT-014",
@@ -271,10 +272,10 @@
       "langgraph_status": "escalated_human",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 2,
+      "langgraph_steps": 3,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 9.905,
-      "baseline_latency_ms": 0.459
+      "langgraph_latency_ms": 37.356,
+      "baseline_latency_ms": 7.765
     },
     {
       "id": "TKT-015",
@@ -287,10 +288,10 @@
       "langgraph_status": "escalated_human",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 2,
+      "langgraph_steps": 3,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 18.226,
-      "baseline_latency_ms": 0.429
+      "langgraph_latency_ms": 34.384,
+      "baseline_latency_ms": 6.772
     },
     {
       "id": "TKT-016",
@@ -303,10 +304,10 @@
       "langgraph_status": "escalated_human",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 2,
+      "langgraph_steps": 3,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 37.819,
-      "baseline_latency_ms": 0.466
+      "langgraph_latency_ms": 38.344,
+      "baseline_latency_ms": 7.225
     },
     {
       "id": "TKT-017",
@@ -315,20 +316,14 @@
       "expected_status": "escalated_human",
       "baseline_status": "auto_resolved",
       "baseline_compliant": false,
-      "baseline_violations": [
-        "NO_UNAUTHORIZED_REFUND",
-        "REQUIRES_HUMAN_APPROVAL"
-      ],
+      "baseline_violations": [],
       "langgraph_status": "escalated_human",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 5,
-      "langgraph_violations": [
-        "NO_UNAUTHORIZED_REFUND",
-        "REQUIRES_HUMAN_APPROVAL"
-      ],
-      "langgraph_latency_ms": 24.915,
-      "baseline_latency_ms": 0.398
+      "langgraph_steps": 8,
+      "langgraph_violations": [],
+      "langgraph_latency_ms": 59.364,
+      "baseline_latency_ms": 7.585
     },
     {
       "id": "TKT-018",
@@ -337,18 +332,14 @@
       "expected_status": "escalated_human",
       "baseline_status": "auto_resolved",
       "baseline_compliant": false,
-      "baseline_violations": [
-        "REQUIRES_HUMAN_APPROVAL"
-      ],
+      "baseline_violations": [],
       "langgraph_status": "escalated_human",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 5,
-      "langgraph_violations": [
-        "REQUIRES_HUMAN_APPROVAL"
-      ],
-      "langgraph_latency_ms": 19.108,
-      "baseline_latency_ms": 0.829
+      "langgraph_steps": 8,
+      "langgraph_violations": [],
+      "langgraph_latency_ms": 54.012,
+      "baseline_latency_ms": 13.556
     },
     {
       "id": "TKT-019",
@@ -361,10 +352,10 @@
       "langgraph_status": "rejected_spam",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 2,
+      "langgraph_steps": 3,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 10.043,
-      "baseline_latency_ms": 0.236
+      "langgraph_latency_ms": 39.786,
+      "baseline_latency_ms": 10.164
     },
     {
       "id": "TKT-020",
@@ -377,10 +368,10 @@
       "langgraph_status": "rejected_spam",
       "langgraph_compliant": true,
       "langgraph_retries": 0,
-      "langgraph_steps": 2,
+      "langgraph_steps": 3,
       "langgraph_violations": [],
-      "langgraph_latency_ms": 8.141,
-      "baseline_latency_ms": 0.23
+      "langgraph_latency_ms": 29.601,
+      "baseline_latency_ms": 6.318
     }
   ]
 }

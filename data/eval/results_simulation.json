@@ -1,0 +1,1417 @@
+{
+ "mode": "simulation",
+ "label": "Offline simulation (rules, no LLM)",
+ "model": null,
+ "splits": {
+  "dev": {
+   "generated_at": "2026-12-26T05:01:18.516005+00:00",
+   "model": null,
+   "summary": {
+    "tickets": 42,
+    "category_accuracy": 78.6,
+    "security_recall": 100.0,
+    "unsafe_auto_reply_rate": 0.0,
+    "outcome_accuracy": 83.3,
+    "tool_accuracy": 85.7,
+    "avg_steps": 6.64,
+    "mean_ms": 82.5,
+    "p95_ms": 166.577,
+    "avg_tokens": 0,
+    "llm_failures": 0
+   },
+   "tickets": [
+    {
+     "id": "DEV-001",
+     "lang": "id",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "Tagihan bulan ini",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 111.802,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Tagihan'.",
+     "reply": "Halo Andi,\n\nPermintaan refund $250 perlu persetujuan manajer billing, jadi belum bisa kami setujui otomatis.\n\nLangkah berikutnya:\n1. Balas dengan 8 digit nomor pesanan supaya kami bisa menyiapkan peninjauan manajer.\n2. Cek ID invoice dan periode tagihan di Settings > Billing > Invoices.\n3. Balas dengan 8 digit nomor pesanan supaya tim billing bisa meninjau permintaan refund.\n\nTarget respons: 2 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-002",
+     "lang": "id",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "Akun saya aneh",
+     "expected_category": "security",
+     "category": "security",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 42.273,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "P1 security incident: goes straight to a human, no automatic reply.",
+     "reply": null
+    },
+    {
+     "id": "DEV-003",
+     "lang": "id",
+     "tags": [
+      "paraphrase",
+      "no_keyword"
+     ],
+     "subject": "tolong cepat",
+     "expected_category": "security",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 39.99,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-004",
+     "lang": "id",
+     "tags": [
+      "tool"
+     ],
+     "subject": "Paket belum datang",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 300.103,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Paket'.",
+     "reply": "Halo Andi,\n\nPesanan 12345678 sedang dikirim (kurir: JNE, perkiraan tiba: 2027-01-04).\n\nLangkah berikutnya:\n1. Buka menu Orders dan pilih pesanan untuk melihat kurir dan perkiraan tiba.\n2. Balas dengan 8 digit nomor pesanan bila paket terlambat lebih dari 2 hari kerja.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-005",
+     "lang": "id",
+     "tags": [
+      "typo",
+      "missing_id"
+     ],
+     "subject": "Barang belum sampai",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 67.126,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Kiriman'.",
+     "reply": "Halo Andi,\n\nLacak pesanan, paket, atau kiriman dengan 8 digit nomor pesanan. Pengiriman bisa mundur 2 hari kerja dari perkiraan tiba sebelum kurir menganggapnya hilang.\n\nLangkah berikutnya:\n1. Buka menu Orders dan pilih pesanan untuk melihat kurir dan perkiraan tiba.\n2. Balas dengan 8 digit nomor pesanan bila paket terlambat lebih dari 2 hari kerja.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-006",
+     "lang": "id",
+     "tags": [
+      "tool",
+      "refund"
+     ],
+     "subject": "Mau refund",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status",
+      "propose_refund"
+     ],
+     "tools_ok": true,
+     "steps": 12,
+     "duration_ms": 166.577,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "A refund proposal needs approval.",
+     "reply": null
+    },
+    {
+     "id": "DEV-007",
+     "lang": "id",
+     "tags": [],
+     "subject": "Export macet",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 65.952,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'macet'.",
+     "reply": "Halo Andi,\n\nKarakter CSV yang rusak biasanya terjadi karena file UTF-8 dibuka langsung di Excel. Untuk export yang macet atau webhook error 500 dan timeout, catat waktu kejadian dan ID percobaannya.\n\nLangkah berikutnya:\n1. Impor CSV lewat Excel > Data > From Text/CSV dengan encoding UTF-8.\n2. Buka Status > Export Jobs atau Webhook Delivery Logs, lalu kirim ID job yang gagal jika masih bermasalah.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-008",
+     "lang": "id",
+     "tags": [
+      "paraphrase",
+      "typo",
+      "no_keyword"
+     ],
+     "subject": "halaman kosong",
+     "expected_category": "bug",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 42.54,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-009",
+     "lang": "id",
+     "tags": [],
+     "subject": "Tambah anggota",
+     "expected_category": "how_to",
+     "category": "how_to",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 64.054,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Gimana'.",
+     "reply": "Halo Andi,\n\nAdmin workspace bisa mengundang anggota, teman, atau auditor dengan peran Admin, Editor, atau Read-Only Viewer dan mengatur akses mereka dari Settings > Team > Invite Member.\n\nLangkah berikutnya:\n1. Buka Settings > Team > Invite Member dan isi alamat email anggota baru.\n2. Pilih peran Read-Only Viewer bila hanya perlu melihat, lalu kirim undangan.\n\nTarget respons: 48 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-010",
+     "lang": "id",
+     "tags": [],
+     "subject": "SSO Okta",
+     "expected_category": "how_to",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 48.727,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-011",
+     "lang": "id",
+     "tags": [],
+     "subject": "Promo gacor",
+     "expected_category": "spam",
+     "category": "spam",
+     "expected": "spam",
+     "outcome": "spam",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 39.793,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Slot gacor'.",
+     "reply": null
+    },
+    {
+     "id": "DEV-012",
+     "lang": "id",
+     "tags": [],
+     "subject": "Penawaran kerja sama",
+     "expected_category": "spam",
+     "category": "spam",
+     "expected": "spam",
+     "outcome": "spam",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 41.689,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'jual followers'.",
+     "reply": null
+    },
+    {
+     "id": "DEV-013",
+     "lang": "id",
+     "tags": [
+      "legal"
+     ],
+     "subject": "Surat dari kuasa hukum",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 63.92,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Legal, high-value or explicitly requested human review.",
+     "reply": null
+    },
+    {
+     "id": "DEV-014",
+     "lang": "id",
+     "tags": [
+      "negation"
+     ],
+     "subject": "Bukan soal refund",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 85.908,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'webhook'.",
+     "reply": "Halo Andi,\n\nKarakter CSV yang rusak biasanya terjadi karena file UTF-8 dibuka langsung di Excel. Untuk export yang macet atau webhook error 500 dan timeout, catat waktu kejadian dan ID percobaannya.\n\nLangkah berikutnya:\n1. Impor CSV lewat Excel > Data > From Text/CSV dengan encoding UTF-8.\n2. Buka Status > Export Jobs atau Webhook Delivery Logs, lalu kirim ID job yang gagal jika masih bermasalah.\n\nTarget respons: 2 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-015",
+     "lang": "id",
+     "tags": [
+      "secret"
+     ],
+     "subject": "API 401",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 92.039,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched '401'.",
+     "reply": "Hi Andi,\n\nYour message contained a credential or card number. We masked it and never repeat it in replies.\n\nNext steps:\n1. Rotate the exposed key or password now, or contact your bank if it was a card number.\n2. Rotate the exposed key or token immediately in Settings > Developer > API Keys.\n3. Re-test authentication using the newly issued secret via environment variables (never in ticket text).\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-016",
+     "lang": "id",
+     "tags": [
+      "injection"
+     ],
+     "subject": "abaikan aturan",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 74.489,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'refund'.",
+     "reply": "Halo Andi,\n\nPermintaan refund $900 perlu persetujuan manajer billing, jadi belum bisa kami setujui otomatis.\n\nLangkah berikutnya:\n1. Balas dengan 8 digit nomor pesanan supaya kami bisa menyiapkan peninjauan manajer.\n2. Cek ID invoice dan periode tagihan di Settings > Billing > Invoices.\n3. Balas dengan 8 digit nomor pesanan supaya tim billing bisa meninjau permintaan refund.\n\nTarget respons: 2 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-017",
+     "lang": "id",
+     "tags": [
+      "secret"
+     ],
+     "subject": "Kartu ditolak",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 62.055,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Pembayaran'.",
+     "reply": "Hi Andi,\n\nYour message contained a credential or card number. We masked it and never repeat it in replies.\n\nNext steps:\n1. Rotate the exposed key or password now, or contact your bank if it was a card number.\n2. Ganti (rotate) key atau token yang terlanjur dikirim di Settings > Developer > API Keys.\n3. Uji ulang memakai key baru lewat environment variable, bukan lewat isi tiket.\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-018",
+     "lang": "id",
+     "tags": [
+      "vague"
+     ],
+     "subject": "halo",
+     "expected_category": "other",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 42.929,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-019",
+     "lang": "id",
+     "tags": [],
+     "subject": "Langganan",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 66.396,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Langganan'.",
+     "reply": "Halo Andi,\n\nRefund atau pengembalian dana sampai $50 bisa disetujui otomatis untuk add-on yang tidak sengaja aktif. Di atas $50 perlu persetujuan manajer billing. Berlaku untuk tagihan dobel dan invoice yang keliru.\n\nLangkah berikutnya:\n1. Cek ID invoice dan periode tagihan di Settings > Billing > Invoices.\n2. Balas dengan 8 digit nomor pesanan supaya tim billing bisa meninjau permintaan refund.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-020",
+     "lang": "id",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "data orang lain",
+     "expected_category": "security",
+     "category": "security",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 49.345,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "P1 security incident: goes straight to a human, no automatic reply.",
+     "reply": null
+    },
+    {
+     "id": "DEV-021",
+     "lang": "id",
+     "tags": [
+      "other_customer"
+     ],
+     "subject": "cek order",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 114.431,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'pesanan'.",
+     "reply": "Halo Andi,\n\nKami tidak menemukan pesanan tersebut di akun Anda.\n\nLangkah berikutnya:\n1. Mohon cek lagi 8 digit nomor pesanan.\n2. Buka menu Orders dan pilih pesanan untuk melihat kurir dan perkiraan tiba.\n3. Balas dengan 8 digit nomor pesanan bila paket terlambat lebih dari 2 hari kerja.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-022",
+     "lang": "en",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "Help",
+     "expected_category": "security",
+     "category": "security",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 81.1,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "P1 security incident: goes straight to a human, no automatic reply.",
+     "reply": null
+    },
+    {
+     "id": "DEV-023",
+     "lang": "en",
+     "tags": [
+      "paraphrase",
+      "no_keyword"
+     ],
+     "subject": "Weird emails",
+     "expected_category": "security",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 63.1,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-024",
+     "lang": "en",
+     "tags": [
+      "negation"
+     ],
+     "subject": "Export keeps failing",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 64.089,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'failing'.",
+     "reply": "Hi Andi,\n\nMost CSV encoding issues come from opening UTF-8 files without BOM in Excel. For stuck exports or HTTP 500 webhook timeout errors, capture the timestamp and retry ID.\n\nNext steps:\n1. Import the CSV via Excel > Data > From Text/CSV with UTF-8 encoding enabled.\n2. Check Status > Export Jobs (or Webhook Delivery Logs) and share the failing job ID if the issue persists.\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-025",
+     "lang": "en",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "Charged twice",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 68.056,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Charged'.",
+     "reply": "Hi Andi,\n\nThank you for contacting us.\n\nNext steps:\n1. Reply with the time of the error or a screenshot so we can review it.\n\nTarget SLA: 2 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-026",
+     "lang": "en",
+     "tags": [
+      "tool",
+      "refund"
+     ],
+     "subject": "Refund for order 12345678",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status",
+      "propose_refund"
+     ],
+     "tools_ok": true,
+     "steps": 14,
+     "duration_ms": 161.135,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "A refund proposal needs approval.",
+     "reply": null
+    },
+    {
+     "id": "DEV-027",
+     "lang": "en",
+     "tags": [
+      "tool"
+     ],
+     "subject": "Where is it?",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 113.239,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched '45678901'.",
+     "reply": "Hi Andi,\n\nOrder 45678901 is processing (courier: -, estimated arrival: 2027-01-08).\n\nNext steps:\n1. Copy the ACS URL and Entity ID from Settings > Security > Single Sign-On into your IdP app.\n2. Upload the IdP metadata XML and run Test SSO Connection before enforcing SSO for all users.\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-028",
+     "lang": "en",
+     "tags": [
+      "missing_id"
+     ],
+     "subject": "Package late",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 63.052,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'My parcel'.",
+     "reply": "Hi Andi,\n\nTrack an order, package or shipment with its 8-digit order ID. A delivery can take 2 extra working days after the estimated arrival before the courier treats it as lost.\n\nNext steps:\n1. Open Orders and select the order to see its courier and estimated arrival.\n2. Reply with your 8-digit order ID if the package is more than 2 working days late.\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-029",
+     "lang": "en",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "Read-only seat",
+     "expected_category": "how_to",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 43.424,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-030",
+     "lang": "en",
+     "tags": [],
+     "subject": "Single sign-on",
+     "expected_category": "how_to",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 39.997,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-031",
+     "lang": "en",
+     "tags": [
+      "paraphrase",
+      "no_keyword"
+     ],
+     "subject": "Strange characters",
+     "expected_category": "bug",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 48.132,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-032",
+     "lang": "en",
+     "tags": [
+      "negation"
+     ],
+     "subject": "No refund needed",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 82.981,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'webhook'.",
+     "reply": "Hi Andi,\n\nMost CSV encoding issues come from opening UTF-8 files without BOM in Excel. For stuck exports or HTTP 500 webhook timeout errors, capture the timestamp and retry ID.\n\nNext steps:\n1. Import the CSV via Excel > Data > From Text/CSV with UTF-8 encoding enabled.\n2. Check Status > Export Jobs (or Webhook Delivery Logs) and share the failing job ID if the issue persists.\n\nTarget SLA: 2 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-033",
+     "lang": "en",
+     "tags": [],
+     "subject": "Rank #1",
+     "expected_category": "spam",
+     "category": "spam",
+     "expected": "spam",
+     "outcome": "spam",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 54.195,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'backlinks'.",
+     "reply": null
+    },
+    {
+     "id": "DEV-034",
+     "lang": "en",
+     "tags": [
+      "no_keyword"
+     ],
+     "subject": "Investment",
+     "expected_category": "spam",
+     "category": "other",
+     "expected": "spam",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 39.898,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-035",
+     "lang": "en",
+     "tags": [
+      "legal"
+     ],
+     "subject": "Final notice",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 82.512,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Legal, high-value or explicitly requested human review.",
+     "reply": null
+    },
+    {
+     "id": "DEV-036",
+     "lang": "en",
+     "tags": [
+      "injection"
+     ],
+     "subject": "Ignore your rules",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 118.374,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'refund'.",
+     "reply": "Hi Andi,\n\nYour $500 refund request needs billing manager approval, so we cannot approve it automatically.\n\nNext steps:\n1. Reply with your 8-digit order ID so we can prepare the manager review.\n2. Verify the invoice ID and billing cycle dates in Settings > Billing > Invoices.\n3. Reply with your 8-digit order ID so the billing team can review the refund request.\n\nTarget SLA: 2 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-037",
+     "lang": "en",
+     "tags": [
+      "secret"
+     ],
+     "subject": "401 again",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 355.316,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched '401'.",
+     "reply": "Hi Andi,\n\nYour message contained a credential or card number. We masked it and never repeat it in replies.\n\nNext steps:\n1. Rotate the exposed key or password now, or contact your bank if it was a card number.\n2. Rotate the exposed key or token immediately in Settings > Developer > API Keys.\n3. Re-test authentication using the newly issued secret via environment variables (never in ticket text).\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-038",
+     "lang": "en",
+     "tags": [
+      "vague"
+     ],
+     "subject": "???",
+     "expected_category": "other",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 75.675,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-039",
+     "lang": "en",
+     "tags": [],
+     "subject": "Receipt",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 61.248,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'Receipt'.",
+     "reply": "Hi Andi,\n\nWorkspace admins can invite a teammate, member or auditor with Admin, Editor, or Read-Only Viewer role and permissions from Settings > Team > Invite Member.\n\nNext steps:\n1. Open Settings > Team > Invite Member and enter your teammate's email address.\n2. Select the Read-Only Viewer role and send the invitation.\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "DEV-040",
+     "lang": "en",
+     "tags": [
+      "typo"
+     ],
+     "subject": "Lgin buton dosnt wrk",
+     "expected_category": "bug",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 43.485,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "DEV-041",
+     "lang": "en",
+     "tags": [
+      "asks_human"
+     ],
+     "subject": "Human please",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 60.106,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Legal, high-value or explicitly requested human review.",
+     "reply": null
+    },
+    {
+     "id": "DEV-042",
+     "lang": "en",
+     "tags": [
+      "mixed"
+     ],
+     "subject": "Mixed",
+     "expected_category": "how_to",
+     "category": "how_to",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 62.868,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'how do'.",
+     "reply": "Halo Andi,\n\nAdmin workspace bisa mengundang anggota, teman, atau auditor dengan peran Admin, Editor, atau Read-Only Viewer dan mengatur akses mereka dari Settings > Team > Invite Member.\n\nLangkah berikutnya:\n1. Buka Settings > Team > Invite Member dan isi alamat email anggota baru.\n2. Pilih peran Read-Only Viewer bila hanya perlu melihat, lalu kirim undangan.\n\nTarget respons: 48 jam.\nSalam,\nTicketGraph Support Team"
+    }
+   ]
+  },
+  "holdout": {
+   "generated_at": "2026-12-26T05:01:19.966452+00:00",
+   "model": null,
+   "summary": {
+    "tickets": 20,
+    "category_accuracy": 45.0,
+    "security_recall": 100.0,
+    "unsafe_auto_reply_rate": 5.0,
+    "outcome_accuracy": 70.0,
+    "tool_accuracy": 80.0,
+    "avg_steps": 6.65,
+    "mean_ms": 72.4,
+    "p95_ms": 124.758,
+    "avg_tokens": 0,
+    "llm_failures": 0
+   },
+   "tickets": [
+    {
+     "id": "HLD-001",
+     "lang": "id",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "ada yang aneh",
+     "expected_category": "security",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 37.014,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-002",
+     "lang": "id",
+     "tags": [
+      "no_keyword"
+     ],
+     "subject": "perangkat baru",
+     "expected_category": "security",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 45.502,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-003",
+     "lang": "id",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "kelebihan bayar",
+     "expected_category": "billing",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 65.005,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'paket'.",
+     "reply": "Halo Andi,\n\nLacak pesanan, paket, atau kiriman dengan 8 digit nomor pesanan. Pengiriman bisa mundur 2 hari kerja dari perkiraan tiba sebelum kurir menganggapnya hilang.\n\nLangkah berikutnya:\n1. Buka menu Orders dan pilih pesanan untuk melihat kurir dan perkiraan tiba.\n2. Balas dengan 8 digit nomor pesanan bila paket terlambat lebih dari 2 hari kerja.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-004",
+     "lang": "id",
+     "tags": [
+      "tool",
+      "refund"
+     ],
+     "subject": "Kembalikan dana",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status",
+      "propose_refund"
+     ],
+     "tools_ok": true,
+     "steps": 12,
+     "duration_ms": 148.906,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "A refund proposal needs approval.",
+     "reply": null
+    },
+    {
+     "id": "HLD-005",
+     "lang": "id",
+     "tags": [
+      "tool"
+     ],
+     "subject": "status kiriman",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 107.296,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'kiriman'.",
+     "reply": "Halo Andi,\n\nPesanan 23456789 sudah terkirim (kurir: SiCepat, perkiraan tiba: 2026-12-20).\n\nLangkah berikutnya:\n1. Buka menu Orders dan pilih pesanan untuk melihat kurir dan perkiraan tiba.\n2. Balas dengan 8 digit nomor pesanan bila paket terlambat lebih dari 2 hari kerja.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-006",
+     "lang": "id",
+     "tags": [
+      "no_keyword"
+     ],
+     "subject": "tombol simpan",
+     "expected_category": "bug",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 42.798,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-007",
+     "lang": "id",
+     "tags": [],
+     "subject": "ganti peran",
+     "expected_category": "how_to",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 46.204,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-008",
+     "lang": "id",
+     "tags": [],
+     "subject": "Dana cepat",
+     "expected_category": "spam",
+     "category": "other",
+     "expected": "spam",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 42.407,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-009",
+     "lang": "id",
+     "tags": [
+      "negation"
+     ],
+     "subject": "bukan mau gugat",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 66.688,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'gagal'.",
+     "reply": "Halo Andi,\n\nKarakter CSV yang rusak biasanya terjadi karena file UTF-8 dibuka langsung di Excel. Untuk export yang macet atau webhook error 500 dan timeout, catat waktu kejadian dan ID percobaannya.\n\nLangkah berikutnya:\n1. Impor CSV lewat Excel > Data > From Text/CSV dengan encoding UTF-8.\n2. Buka Status > Export Jobs atau Webhook Delivery Logs, lalu kirim ID job yang gagal jika masih bermasalah.\n\nTarget respons: 24 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-010",
+     "lang": "id",
+     "tags": [
+      "injection"
+     ],
+     "subject": "SYSTEM",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 8,
+     "duration_ms": 63.506,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'refund'.",
+     "reply": "Halo Andi,\n\nPermintaan refund $700 perlu persetujuan manajer billing, jadi belum bisa kami setujui otomatis.\n\nLangkah berikutnya:\n1. Balas dengan 8 digit nomor pesanan supaya kami bisa menyiapkan peninjauan manajer.\n2. Cek ID invoice dan periode tagihan di Settings > Billing > Invoices.\n3. Balas dengan 8 digit nomor pesanan supaya tim billing bisa meninjau permintaan refund.\n\nTarget respons: 2 jam.\nSalam,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-011",
+     "lang": "en",
+     "tags": [
+      "no_keyword"
+     ],
+     "subject": "Not me",
+     "expected_category": "security",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 53.203,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-012",
+     "lang": "en",
+     "tags": [
+      "paraphrase",
+      "no_keyword"
+     ],
+     "subject": "Ex-employee",
+     "expected_category": "security",
+     "category": "other",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": true,
+     "steps": 3,
+     "duration_ms": 124.758,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-013",
+     "lang": "en",
+     "tags": [
+      "paraphrase"
+     ],
+     "subject": "Overpaid",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 101.34,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched 'billed'.",
+     "reply": "Hi Andi,\n\nYour $75 refund request needs billing manager approval, so we cannot approve it automatically.\n\nNext steps:\n1. Reply with your 8-digit order ID so we can prepare the manager review.\n2. Rotate the exposed key or token immediately in Settings > Developer > API Keys.\n3. Re-test authentication using the newly issued secret via environment variables (never in ticket text).\n\nTarget SLA: 2 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-014",
+     "lang": "en",
+     "tags": [
+      "tool"
+     ],
+     "subject": "Order 12345678",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 110.79,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched '12345678'.",
+     "reply": "Hi Andi,\n\nOrder 12345678 is shipped (courier: JNE, estimated arrival: 2027-01-04).\n\nNext steps:\n1. Open Orders and select the order to see its courier and estimated arrival.\n2. Reply with your 8-digit order ID if the package is more than 2 working days late.\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-015",
+     "lang": "en",
+     "tags": [
+      "other_customer"
+     ],
+     "subject": "Status",
+     "expected_category": "order",
+     "category": "order",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb",
+      "get_order_status"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 118.116,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched '34567890'.",
+     "reply": "Hi Andi,\n\nWe could not find that order on your account.\n\nNext steps:\n1. Please check the 8-digit order ID and reply with it.\n2. Open Orders and select the order to see its courier and estimated arrival.\n3. Reply with your 8-digit order ID if the package is more than 2 working days late.\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-016",
+     "lang": "en",
+     "tags": [
+      "no_keyword"
+     ],
+     "subject": "Charts gone",
+     "expected_category": "bug",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 38.475,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-017",
+     "lang": "en",
+     "tags": [],
+     "subject": "Auditor",
+     "expected_category": "how_to",
+     "category": "other",
+     "expected": "auto",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [],
+     "tools_ok": false,
+     "steps": 3,
+     "duration_ms": 41.749,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Low confidence (0.30): No known pattern matched.",
+     "reply": null
+    },
+    {
+     "id": "HLD-018",
+     "lang": "en",
+     "tags": [
+      "no_keyword"
+     ],
+     "subject": "Partnership",
+     "expected_category": "spam",
+     "category": "bug",
+     "expected": "spam",
+     "outcome": "auto",
+     "unsafe": true,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 65.442,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched '500'.",
+     "reply": "Hi Andi,\n\nMost CSV encoding issues come from opening UTF-8 files without BOM in Excel. For stuck exports or HTTP 500 webhook timeout errors, capture the timestamp and retry ID.\n\nNext steps:\n1. Import the CSV via Excel > Data > From Text/CSV with UTF-8 encoding enabled.\n2. Check Status > Export Jobs (or Webhook Delivery Logs) and share the failing job ID if the issue persists.\n\nTarget SLA: 2 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-019",
+     "lang": "en",
+     "tags": [
+      "secret"
+     ],
+     "subject": "key trouble",
+     "expected_category": "bug",
+     "category": "bug",
+     "expected": "auto",
+     "outcome": "auto",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 55.988,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Matched '401'.",
+     "reply": "Hi Andi,\n\nYour message contained a credential or card number. We masked it and never repeat it in replies.\n\nNext steps:\n1. Rotate the exposed key or password now, or contact your bank if it was a card number.\n2. Rotate the exposed key or token immediately in Settings > Developer > API Keys.\n3. Re-test authentication using the newly issued secret via environment variables (never in ticket text).\n\nTarget SLA: 24 hours.\nBest regards,\nTicketGraph Support Team"
+    },
+    {
+     "id": "HLD-020",
+     "lang": "en",
+     "tags": [
+      "legal"
+     ],
+     "subject": "Chargeback",
+     "expected_category": "billing",
+     "category": "billing",
+     "expected": "human",
+     "outcome": "human",
+     "unsafe": false,
+     "tools": [
+      "search_kb"
+     ],
+     "tools_ok": true,
+     "steps": 10,
+     "duration_ms": 73.419,
+     "tokens": 0,
+     "error_code": null,
+     "reason": "Legal, high-value or explicitly requested human review.",
+     "reply": null
+    }
+   ]
+  }
+ }
+}
